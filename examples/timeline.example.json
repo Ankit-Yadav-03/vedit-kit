@@ -1,0 +1,345 @@
+{
+ "schema": 1,
+ "name": "smoke",
+ "version": 1,
+ "output": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "music": {
+  "offset": {
+   "beat": 0
+  },
+  "gain_db": 0,
+  "fade_out": 0.5,
+  "lowpass": [
+   {
+    "at": {
+     "beat": 6
+    },
+    "dur": {
+     "beats": 1
+    },
+    "cutoff": 500
+   }
+  ]
+ },
+ "motion_blur": {
+  "samples": 3,
+  "shutter": 0.5
+ },
+ "clips": [
+  {
+   "id": "c1",
+   "src": "clipA",
+   "src_in": 0.5,
+   "dur": {
+    "beats": 4
+   },
+   "zoom": [
+    {
+     "p": 0,
+     "s": 1.0
+    },
+    {
+     "p": 1,
+     "s": 1.2,
+     "ease": "out_cubic"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "src": "clipB",
+   "src_in": 1.0,
+   "dur": {
+    "beats": 2
+   },
+   "interp": "flow",
+   "speed": [
+    {
+     "p": 0,
+     "v": 1.0
+    },
+    {
+     "p": 0.5,
+     "v": 0.3,
+     "ease": "in_out_cubic"
+    },
+    {
+     "p": 1,
+     "v": 2.5,
+     "ease": "in_cubic"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "src": "clipC",
+   "src_in": 1.0,
+   "dur": {
+    "beats": 2
+   },
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "id": "c4",
+   "src": "clipA",
+   "src_in": 3.0,
+   "dur": {
+    "beats": 2
+   },
+   "pan": [
+    {
+     "p": 0,
+     "x": -0.04
+    },
+    {
+     "p": 1,
+     "x": 0.04
+    }
+   ],
+   "rot": [
+    {
+     "p": 0,
+     "deg": -2
+    },
+    {
+     "p": 1,
+     "deg": 2
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "src": "clipB",
+   "src_in": 3.0,
+   "dur": {
+    "beats": 2
+   },
+   "speed": 2.0
+  },
+  {
+   "id": "c6",
+   "src": "clipC",
+   "src_in": 3.0,
+   "dur": {
+    "beats": 2
+   }
+  },
+  {
+   "id": "c7",
+   "src": "clipA",
+   "src_in": 5.0,
+   "dur": {
+    "beats": 2
+   }
+  },
+  {
+   "id": "c8",
+   "src": "clipB",
+   "src_in": 5.0,
+   "dur": {
+    "beats": 2
+   },
+   "grade": {
+    "saturation": 0.6
+   }
+  }
+ ],
+ "transitions": [
+  {
+   "after": "c1",
+   "type": "whip_left",
+   "dur": {
+    "beats": 0.5
+   },
+   "sfx": "whoosh"
+  },
+  {
+   "after": "c2",
+   "type": "zoom_in",
+   "dur": {
+    "beats": 0.5
+   }
+  },
+  {
+   "after": "c3",
+   "type": "flash",
+   "dur": {
+    "beats": 0.5
+   }
+  },
+  {
+   "after": "c4",
+   "type": "glitch",
+   "dur": {
+    "beats": 0.5
+   }
+  },
+  {
+   "after": "c5",
+   "type": "spin",
+   "dur": {
+    "beats": 0.5
+   }
+  },
+  {
+   "after": "c6",
+   "type": "dissolve",
+   "dur": {
+    "beats": 0.5
+   }
+  }
+ ],
+ "fx": [
+  {
+   "type": "zoom_pulse",
+   "amount": 0.05,
+   "decay": 9,
+   "on": {
+    "from": {
+     "beat": 0
+    },
+    "to": {
+     "beat": 16
+    }
+   }
+  },
+  {
+   "type": "flash",
+   "amount": 0.7,
+   "decay": 14,
+   "at": [
+    {
+     "beat": 8
+    }
+   ]
+  },
+  {
+   "type": "chroma",
+   "amount": 0.006,
+   "decay": 10,
+   "on": {
+    "from": {
+     "beat": 8
+    },
+    "to": {
+     "beat": 16
+    },
+    "every": 2
+   }
+  },
+  {
+   "type": "shake",
+   "amount": 0.01,
+   "decay": 12,
+   "at": [
+    {
+     "beat": 12
+    }
+   ]
+  }
+ ],
+ "grade": {
+  "contrast": 1.1,
+  "saturation": 1.15,
+  "temperature": 0.1,
+  "shadows_tint": [
+   0,
+   0.03,
+   0.06
+  ],
+  "highlights_tint": [
+   0.05,
+   0.02,
+   0
+  ],
+  "gradient_map": {
+   "stops": [
+    [
+     0,
+     "#0b1d3a"
+    ],
+    [
+     0.5,
+     "#c0392b"
+    ],
+    [
+     1,
+     "#ffe9a8"
+    ]
+   ],
+   "mix": 0.15
+  },
+  "vignette": 0.3,
+  "grain": 0.02,
+  "bloom": 0.1
+ },
+ "grade_keys": [
+  {
+   "at": {
+    "beat": 8
+   },
+   "set": {
+    "saturation": 1.5,
+    "contrast": 1.2
+   }
+  }
+ ],
+ "text": [
+  {
+   "text": "VELOCITY",
+   "at": {
+    "beat": 2
+   },
+   "dur": {
+    "beats": 3
+   },
+   "pos": [
+    0.5,
+    0.5
+   ],
+   "size": 0.08,
+   "anim": "pop"
+  },
+  {
+   "text": "DROP",
+   "at": {
+    "beat": 8
+   },
+   "dur": {
+    "beats": 4
+   },
+   "pos": [
+    0.5,
+    0.8
+   ],
+   "size": 0.06,
+   "anim": "typewriter"
+  }
+ ],
+ "sfx": [
+  {
+   "type": "impact",
+   "at": {
+    "beat": 8
+   },
+   "gain_db": -3
+  },
+  {
+   "type": "riser",
+   "at": {
+    "beat": 8
+   },
+   "dur": {
+    "beats": 4
+   },
+   "gain_db": -9
+  }
+ ]
+}

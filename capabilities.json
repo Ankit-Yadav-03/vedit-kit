@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "_about": [
+    "Capability registry: effects the built-in transition vocabulary cannot name, expressed as a",
+    "composition of primitives that already render. Consumed by tools/_capabilities.py, compiled by",
+    "tools/_timeline.py (a transitions[].type may be one of these ids) and matched against measured",
+    "reference transitions by tools/reference_analyze.py. Validate with tools/capabilities.py --check.",
+    "Layers: transition (exactly one built-in base; {direction} is filled from the timeline or the",
+    "measurement), timing (anchor, optional dur_ms default), fx[] and sfx[] (existing types, timed",
+    "relative to the anchor). Constraints live on measured FEATURES only - params are informational."
+  ],
+  "effects": {
+    "flash_boom": {
+      "label": "flash cut with an impact",
+      "layers": {
+        "transition": {
+          "type": "flash",
+          "strength": 1.0
+        },
+        "timing": {
+          "anchor": "cut",
+          "dur_ms": null
+        },
+        "sfx": [
+          {
+            "type": "impact",
+            "at": "anchor",
+            "gain_db": -4,
+            "dur_ms": 400
+          }
+        ]
+      },
+      "match": {
+        "kind": ["flash"],
+        "features": {
+          "luma_max": [200, 255]
+        },
+        "priority": 10
+      },
+      "evidence": {
+        "signature": "flash:-:12",
+        "sample": "tests/reference_ground_truth.py"
+      },
+      "notes": "The most common flash in a beat edit: the cut is white and the music hits there."
+    },
+    "flash_punch": {
+      "label": "flash cut with a punch-in and an impact",
+      "layers": {
+        "transition": {
+          "type": "flash",
+          "strength": 1.0
+        },
+        "timing": {
+          "anchor": "cut",
+          "dur_ms": null
+        },
+        "fx": [
+          {
+            "type": "zoom_pulse",
+            "at": "anchor",
+            "amount": 0.09,
+            "decay": 9
+          }
+        ],
+        "sfx": [
+          {
+            "type": "impact",
+            "at": "anchor",
+            "gain_db": -3,
+            "dur_ms": 450
+          }
+        ]
+      },
+      "match": {
+        "kind": ["flash"],
+        "features": {
+          "luma_max": [200, 255],
+          "zoom_log_total": [0.05, 0.8]
+        },
+        "priority": 10
+      },
+      "evidence": {
+        "signature": "flash:-:8",
+        "sample": "reference: flash that also scales"
+      },
+      "notes": "More specific than flash_boom (two feature constraints), so it wins when the flash measures a zoom."
+    },
+    "whip_whoosh": {
+      "label": "directional whip with a whoosh",
+      "layers": {
+        "transition": {
+          "type": "whip_{direction}",
+          "strength": 1.0
+        },
+        "timing": {
+          "anchor": "end",
+          "dur_ms": null
+        },
+        "sfx": [
+          {
+            "type": "whoosh",
+            "at": "anchor",
+            "gain_db": -6,
+            "dur_ms": 420
+          }
+        ]
+      },
+      "match": {
+        "kind": ["whip"],
+        "dur_ms": [80, 700],
+        "priority": 20
+      },
+      "evidence": {
+        "signature": "whip:right:15",
+        "sample": "tests/reference_ground_truth.py"
+      },
+      "notes": "End-anchored: the incoming shot is fully up on the beat and the whoosh sits on that instant."
+    },
+    "push_whoosh": {
+      "label": "directional push with a whoosh",
+      "layers": {
+        "transition": {
+          "type": "push_{direction}",
+          "strength": 1.0
+        },
+        "timing": {
+          "anchor": "end",
+          "dur_ms": null
+        },
+        "sfx": [
+          {
+            "type": "whoosh",
+            "at": "anchor",
+            "gain_db": -7,
+            "dur_ms": 420
+          }
+        ]
+      },
+      "match": {
+        "kind": ["push"],
+        "dur_ms": [100, 800],
+        "priority": 20
+      },
+      "evidence": {
+        "signature": "push:left:10",
+        "sample": "reference: unblurred directional translation"
+      },
+      "notes": "A push is a whip without the blur; it still finishes on the beat."
+    },
+    "zoom_punch": {
+      "label": "zoom-in transition with a pulse and an impact",
+      "layers": {
+        "transition": {
+          "type": "zoom_in",
+          "strength": 1.0
+        },
+        "timing": {
+          "anchor": "cut",
+          "dur_ms": null
+        },
+        "fx": [
+          {
+            "type": "zoom_pulse",
+            "at": "anchor",
+            "amount": 0.06,
+            "decay": 10
+          }
+        ],
+        "sfx": [
+          {
+            "type": "impact",
+            "at": "anchor",
+            "gain_db": -5,
+            "dur_ms": 350
+          }
+        ]
+      },
+      "match": {
+        "kind": ["zoom_in"],
+        "features": {
+          "zoom_log_total": [0.05, 0.7]
+        },
+        "priority": 10
+      },
+      "evidence": {
+        "signature": "zoom_in:-:6",
+        "sample": "reference: beat punch-in"
+      },
+      "notes": "The measured zoom transition is kept; the paired pulse is what makes it read as a punch."
+    },
+    "glitch_chroma": {
+      "label": "glitch cut with a channel split",
+      "layers": {
+        "transition": {
+          "type": "glitch",
+          "strength": 1.0
+        },
+        "timing": {
+          "anchor": "cut",
+          "dur_ms": null
+        },
+        "fx": [
+          {
+            "type": "chroma",
+            "at": "anchor",
+            "amount": 0.008,
+            "decay": 12
+          }
+        ]
+      },
+      "match": {
+        "kind": ["glitch"],
+        "features": {
+          "rgb_shift_px": [2, 60]
+        },
+        "priority": 10
+      },
+      "evidence": {
+        "signature": "glitch:-:3",
+        "sample": "reference: RGB split on the cut"
+      },
+      "notes": "The transition already splits channels at its peak; the short fx extends the split past the cut."
+    },
+    "spin_whoosh": {
+      "label": "spin transition with a whoosh",
+      "layers": {
+        "transition": {
+          "type": "spin",
+          "strength": 1.0
+        },
+        "timing": {
+          "anchor": "cut",
+          "dur_ms": null
+        },
+        "sfx": [
+          {
+            "type": "whoosh",
+            "at": "anchor",
+            "gain_db": -7,
+            "dur_ms": 380
+          }
+        ]
+      },
+      "match": {
+        "kind": ["spin"],
+        "features": {
+          "rotation_deg": [-400, 400]
+        },
+        "priority": 5
+      },
+      "evidence": {
+        "signature": "spin:-:9",
+        "sample": "reference: rotating cut"
+      },
+      "notes": "Rare. Confirm on reference_cuts.jpg before using."
+    }
+  }
+}

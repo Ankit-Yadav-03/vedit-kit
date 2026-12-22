@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "bash": {
+      "*": "allow",
+      "*state.py authorize-revision*": "ask",
+      "*state.py approve*": "ask",
+      "*export_final.py*": "ask"
+    }
+  }
+}

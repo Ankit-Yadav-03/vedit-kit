@@ -174,6 +174,7 @@ stop for my feedback. Do not approve or export.
 ### Examples
 
 - Full working timeline: `examples/timeline.example.json`
+- Rendered 12 s demo (generated media, 1280x720): `examples/demo.mp4`
 - Authoring guide and recipes: `.opencode/skills/timeline-authoring/SKILL.md`
 - Orchestration rules: `.opencode/skills/video-edit/SKILL.md`
 

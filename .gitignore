@@ -17,3 +17,5 @@ htmlcov/
 .env
 .venv/
 venv/
+
+!examples/demo.mp4

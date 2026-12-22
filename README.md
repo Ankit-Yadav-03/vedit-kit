@@ -41,7 +41,7 @@ Commercial use requires a separate written commercial license. Fees and terms ma
 |---|---|
 | **Picture** | One video track that tiles the timeline; per-clip `src_in`, duration, constant or keyed speed (velocity ramps), `speed_fit` to an exact source range, reverse playback (constant speed, strong caveat below), `nearest`/`blend`/`flow` retiming interpolation |
 | **Camera** | Keyed zoom, pan, rotation and focus (e.g. reframing 16:9 footage to 9:16) with 11 timing options (linear plus 10 easing curves) |
-| **Transitions** | 28 built-in transitions in four families — plain (`cut`, `dissolve`, `blur_dissolve`, `dip_black`), directional (`whip_*`, `push_*`, `slide_*`, `wipe_*` × 4 directions), shape (`radial_wipe`, `iris`) and energy (`zoom_in`, `zoom_out`, `spin`, `shake_cut`, `glitch`, `pixelate`, `flash`) — each with duration, strength and an anchor (`cut`, `end` or `start`) that decides which side of the beat the effect sits on |
+| **Transitions** | 29 built-in transitions in four families — plain (`cut`, `dissolve`, `blur_dissolve`, `dip_black`), directional (`whip_*`, `push_*`, `slide_*`, `wipe_*` × 4 directions), shape (`radial_wipe`, `iris`) and energy (`zoom_in`, `zoom_out`, `spin`, `shake_cut`, `glitch`, `pixelate`, `flash`) — each with duration, strength and an anchor (`cut`, `end` or `start`) that decides which side of the beat the effect sits on |
 | **Beat FX** | `zoom_pulse`, `flash`, `shake`, `chroma`, triggered on beats, bars, downbeats or explicit times |
 | **Grade** | Parametric: exposure, contrast, saturation, temperature, tint, lift, gamma, gain, shadows/highlights tint, fade, vignette, grain, bloom, `gradient_map`, 3D `.cube` LUT import; per-clip overrides; `grade_keys` animation across sections |
 | **Text** | Positioned overlays with size, colour, stroke, upper-case, font (`bold`/Impact or a `.ttf` path) and `fade`/`pop`/`slide_up`/`typewriter` animation |
@@ -276,7 +276,7 @@ Run synthetic tests one at a time — they share `projects/.active`.
 |---|---|
 | `python tests/smoke_test.py` | Synthetic footage + 128 BPM track, full pipeline including gates |
 | `python tests/failure_cases.py` | No-GPU failure modes: bad timelines, missing/silent music, VFR+HDR, review/present/approve gates, music/blur/grade typos, `.cube` LUT, clip audio, loudness target, reverse clips |
-| `python tests/transition_gallery.py` | All 28 transitions rendered to one sheet (`projects/gallery/renders/gallery.jpg`) |
+| `python tests/transition_gallery.py` | All 28 non-cut transitions + 7 registry effects rendered to one sheet (`projects/gallery/renders/gallery.jpg`) |
 | `python tests/reference_ground_truth.py` | Synthetic reference with known transitions/durations/anchors/audio; asserts analysis and registry resolution |
 | `python tests/transition_timing.py` | Anchor math (no render) |
 | `python tests/capability_registry.py` | Registry validation, matching, expansion, plan round-trip, doc sync |

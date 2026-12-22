@@ -44,10 +44,22 @@ def ease(name, x):
     return EASE[name](min(1.0, max(0.0, x)))
 
 
+def _keys(spec):
+    """The keyed form of a camera spec, or [] when it is a constant (number or [x, y] pair)."""
+    return [k for k in spec if isinstance(k, dict)] if isinstance(spec, (list, tuple)) else []
+
+
 def keyframes(keys, u, field, default):
-    """Interpolate [{p, <field>, ease?}] at progress u (held outside the key range)."""
+    """Interpolate [{p, <field>, ease?}] at progress u (held outside the key range).
+    A constant spec is returned as-is: a number for zoom/rot, [x, y] for pan."""
     if not keys:
         return default
+    if not isinstance(keys, (list, tuple)):
+        return float(keys)
+    if not isinstance(keys[0], dict):
+        if field == "y":
+            return float(keys[1]) if len(keys) > 1 else default
+        return float(keys[0])
     if u <= keys[0]["p"]:
         return keys[0].get(field, default)
     for a, b in zip(keys, keys[1:]):
@@ -177,7 +189,7 @@ class ClipPlan:
             self.k = (c["src_out"] - src_in) / (tl_dur * self.cum[-1])
         self.src_consumed = tl_dur * self.cum[-1] * self.k
         self.src_out = src_in + self.src_consumed
-        self.anim = any(isinstance(x, list) and len(x) > 1 for x in (self.zoom, self.pan, self.rot)) or \
+        self.anim = any(len(_keys(x)) > 1 for x in (self.zoom, self.pan, self.rot)) or \
             isinstance(c.get("focus", [0.5, 0.5])[0], dict)
 
     def u(self, t):
@@ -206,8 +218,7 @@ def camera_checks(c, cid, warn):
     """Check zoom/pan/rotation combinations at every authored key point."""
     points = {0.0, 1.0}
     for field in ("zoom", "pan", "rot"):
-        keys = c.get(field) if isinstance(c.get(field), list) else []
-        points.update(float(k["p"]) for k in keys)
+        points.update(float(k["p"]) for k in _keys(c.get(field)))
     pan_bad = rot_bad = None
     for p in sorted(points):
         z = float(keyframes(c.get("zoom"), p, "s", 1.0))
@@ -439,11 +450,15 @@ def build_plan(tl, footage, music, project=None):
             cp = ClipPlan(c, (f1 - f0) / fps, float(c.get("src_in", 0)), f0 / fps)
             cp.f0, cp.f1, cp.exact_end = f0, f1, t_end
             for k in ("speed", "zoom", "pan", "rot"):
-                for key in (c.get(k) or []) if isinstance(c.get(k), list) else []:
+                for key in _keys(c.get(k)):
                     if "ease" in key and key["ease"] not in EASE:
                         raise ValueError(f"unknown ease '{key['ease']}'")
                     if k == "zoom" and float(key.get("s", 1.0)) < 1.0 and not c.get("allow_underscan", False):
                         raise ValueError(f"zoom key s={key.get('s')} is below 1.0; set allow_underscan:true to permit it")
+            z0 = c.get("zoom")
+            if isinstance(z0, (int, float)) and not isinstance(z0, bool) and z0 < 1.0 \
+                    and not c.get("allow_underscan", False):
+                raise ValueError(f"zoom {z0} is below 1.0; set allow_underscan:true to permit it")
             camera_checks(c, cid, warn)
             if cp.interp not in INTERP:
                 raise ValueError(f"interp must be one of {sorted(INTERP)}")
